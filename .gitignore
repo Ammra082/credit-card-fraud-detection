@@ -1,34 +1,22 @@
-# Data
 data/
-*.csv
-
-# Python
+artifacts/
+*.pkl
+*.joblib
+*.sqlite*
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
 .pytest_cache/
 *.egg-info/
 dist/
 build/
-
-# Virtual environment
 venv/
 env/
 .venv/
-
-# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# Jupyter
 .ipynb_checkpoints/
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Reports (optional: remove if you want to track outputs)
-reports/figures/*.png
-reports/figures/*.html
+.env

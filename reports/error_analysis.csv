@@ -1,0 +1,5 @@
+outcome,size,median,sum
+Caught fraud,97,4.69,12910.41
+False alert,365,8.75,60038.46
+Missed fraud,18,21.21,3502.82
+True negative,92096,20.0,7901382.95

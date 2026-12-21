@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fraud review | Ammara Tariq</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#142e40;font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1080px;padding:32px 4% 48px}header,.row,.filters,.metrics{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header{border-bottom:1px solid #ccd8d7;padding-bottom:16px;color:#006e60;font-weight:700;letter-spacing:1.5px;font-size:13px}
+h1{font-size:clamp(30px,4.6vw,46px);margin:26px 0 6px;letter-spacing:-1.5px;line-height:1.1}h2{font-size:21px;letter-spacing:-.5px;margin:0}
+p{margin:6px 0 16px;color:#465d68}section{border-radius:14px;background:white;padding:24px;margin:18px 0;border:1px solid #dae1df}
+.filters{align-items:end}label{font-weight:600;font-size:14px;flex:1;min-width:200px}
+select,input{display:block;font:inherit;color:#142e40;background:#fafcfb;border:1px solid #aec1c0;border-radius:6px;width:100%;padding:9px;margin-top:5px}
+.metrics{margin:24px 0 16px;border-top:1px solid #ddd;padding-top:16px}b{display:block;font-size:30px;color:#006e60}
+small,footer{font-size:13px;color:#526471}#missed{color:#ab451d}.note{padding:13px 16px;background:#e4f4ef;color:#075348;border-left:4px solid #007564;margin-bottom:0}
+.bar{height:20px;background:#f5d9c8;border-radius:4px;overflow:hidden;margin:6px 0 8px}.bar div{height:100%;background:#007564}
+svg{width:100%;display:block}svg text{font-family:inherit;fill:#456070;font-size:15px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:10px;text-align:right;border-bottom:1px solid #e0e8e5}th:first-child,td:first-child{text-align:left}th{color:#46616a;font-size:13px}tr.selected{background:#e5f5f1;font-weight:600}
+a{color:#007564}output{font-size:19px;font-weight:600}footer{padding:4px}
+@media(max-width:610px){main{padding:16px 4%}section{padding:16px}.metrics div{width:43%}header{gap:4px}svg{min-width:540px}.filters{gap:10px}h1{letter-spacing:-1px}}
+</style></head><body><main>
+<header><span>AMMARA TARIQ &nbsp; / &nbsp; DATA SCIENCE</span><span>FRAUD ANALYTICS</span></header>
+<h1>How many alerts are worth reviewing?</h1>
+<p id="context"></p>
+<section><div class="filters">
+<label>Scoring model<select id="model"></select></label>
+<label>Reviews per 10,000 transactions<select id="budget"></select></label>
+</div>
+<div class="metrics" aria-live="polite">
+<div>Reviews<b id="reviews"></b></div><div>Frauds caught<b id="caught"></b></div>
+<div>False alerts<b id="false_alerts"></b></div><div>Missed frauds<b id="missed"></b></div>
+</div>
+<div class="bar"><div id="fill"></div></div>
+<div class="row"><strong id="recall"></strong><span id="precision"></span></div>
+<p class="note" id="trade"></p></section>
+<section><h2>What changes as capacity grows?</h2>
+<p>Each point shows the frauds found by reviewing the highest scores in the final 12 hours.</p>
+<div class="scroll"><svg id="plot" viewBox="0 0 840 258" role="img" aria-label="Frauds caught by review capacity"></svg></div>
+<h2>Same workload, four rankings</h2>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Caught</th><th>False alerts</th><th>Precision</th><th>Recall</th><th>Average precision</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small>Precision is the share of alerts that are fraud. Recall is the share of frauds flagged. Average precision summarizes the ranking across thresholds.</small></section>
+<section><h2>What if review costs change?</h2><p>Try illustrative costs in the same currency. These inputs are assumptions.</p>
+<div class="filters"><label>Cost per review<input type="number" min="0" id="reviewCost" value="4"></label>
+<label>Loss per missed fraud<input type="number" min="0" id="loss" value="150"></label></div>
+<p class="note"><output id="cost"></output></p><small>Reviews × review cost + missed frauds × loss. Assumes every reviewed fraud is stopped. Excludes customer friction, partial recoveries and varying transaction values.</small></section>
+<footer id="foot"></footer>
+</main><script>
+const data=__RESULTS__;
+const el=id=>document.getElementById(id), pct=n=>(100*n).toFixed(1)+'%', fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const models=Object.keys(data.test), budgets=Object.keys(data.test[data.selected].budgets).map(Number);
+const total=data.splits.test.fraud;
+el('context').textContent=fmt(data.splits.test.rows)+' transactions • '+total+' labelled frauds • Final 12 hours of a two-day sample';
+el('foot').textContent='The model selected on validation was '+data.selected+' at 50 reviews per 10,000. Changing these controls explores test outcomes retrospectively. Review capacity is hypothetical. Source: ULB credit card fraud dataset, September 2013.';
+models.forEach(n=>el('model').add(new Option(n,n)));
+budgets.forEach(n=>el('budget').add(new Option(n,n)));
+el('model').value=data.selected;el('budget').value='50';
+function draw(series,b){
+  const x=v=>48+760*v/200,y=v=>203-v*174/total;
+  let svg='';
+  for(let v of [0,25,50,75,100,total])
+    svg+='<path d="M48 '+y(v)+' H808" stroke="#d8e3e3"/><text x="39" y="'+(y(v)+5)+'" text-anchor="end">'+v+'</text>';
+  for(let v of [0,25,50,75,100,125,150,175,200])
+    svg+='<text x="'+x(v)+'" y="224" text-anchor="middle">'+v+'</text>';
+  svg+='<text x="428" y="250" text-anchor="middle">Reviews per 10,000</text><text x="48" y="16">Frauds caught</text>';
+  svg+='<polyline points="48,203 '+budgets.map(k=>x(k)+','+y(series[k].caught)).join(' ')+'" fill="none" stroke="#007564" stroke-width="3"/>';
+  for(let k of budgets)
+    svg+='<circle cx="'+x(k)+'" cy="'+y(series[k].caught)+'" r="'+(b===k?7:3)+'" fill="'+(b===k?'#be4c19':'#007564')+'"><title>'+series[k].caught+' caught at '+k+' per 10,000</title></circle>';
+  el('plot').innerHTML=svg;
+}
+function update(){
+  const n=el('model').value,b=Number(el('budget').value),series=data.test[n].budgets,r=series[b];
+  for(const key of ['reviews','caught','false_alerts','missed'])el(key).textContent=fmt(r[key]);
+  el('fill').style.width=pct(r.recall);
+  el('recall').textContent=pct(r.recall)+' recall';
+  el('precision').textContent=pct(r.precision)+' precision';
+  const base=b===25?50:25, lo=series[Math.min(b,base)],hi=series[Math.max(b,base)];
+  el('trade').textContent='Moving from '+Math.min(b,base)+' to '+Math.max(b,base)+' per 10,000 adds '+fmt(hi.reviews-lo.reviews)+' reviews and catches '+(hi.caught-lo.caught)+' additional fraud case'+(hi.caught-lo.caught===1?'':'s')+' in this sample.';
+  draw(series,b);
+  el('rows').innerHTML=models.map(m=>{
+    const a=data.test[m],q=a.budgets[b];
+    return '<tr class="'+(n===m?'selected':'')+'">'+[m,q.caught,fmt(q.false_alerts),pct(q.precision),pct(q.recall),a.average_precision.toFixed(3)].map(t=>'<td>'+t+'</td>').join('')+'</tr>';
+  }).join('');
+  const c=el('reviewCost').valueAsNumber,l=el('loss').valueAsNumber;
+  el('cost').textContent=c>=0&&l>=0?'Illustrative cost for this batch = '+fmt(c*r.reviews+l*r.missed):'Enter two nonnegative amounts.';
+}
+for(const id of ['budget','model','reviewCost','loss'])el(id).addEventListener('input',update);
+update();
+</script></body></html>

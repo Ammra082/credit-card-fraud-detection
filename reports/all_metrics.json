@@ -1,20 +1,1223 @@
 {
-  "Logistic Regression": {
-    "roc_auc": 0.931,
-    "precision": 0.0641,
-    "recall": 0.8421,
-    "f1": 0.1191
+  "input_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "splits": {
+    "train": {
+      "rows": 144786,
+      "fraud": 281,
+      "duplicates": 550
+    },
+    "validation": {
+      "rows": 47445,
+      "fraud": 96,
+      "duplicates": 153
+    },
+    "test": {
+      "rows": 92576,
+      "fraud": 115,
+      "duplicates": 378
+    }
   },
-  "Random Forest": {
-    "roc_auc": 0.9795,
-    "precision": 0.5923,
-    "recall": 0.8105,
-    "f1": 0.6844
+  "validation": {
+    "Logistic": {
+      "average_precision": 0.7715308141848705,
+      "roc_auc": 0.9698140184234796,
+      "budgets": {
+        "5": {
+          "reviews": 23,
+          "caught": 22,
+          "false_alerts": 1,
+          "missed": 74,
+          "true_negatives": 47348,
+          "precision": 0.9565217391304348,
+          "recall": 0.22916666666666666
+        },
+        "10": {
+          "reviews": 47,
+          "caught": 45,
+          "false_alerts": 2,
+          "missed": 51,
+          "true_negatives": 47347,
+          "precision": 0.9574468085106383,
+          "recall": 0.46875
+        },
+        "15": {
+          "reviews": 71,
+          "caught": 60,
+          "false_alerts": 11,
+          "missed": 36,
+          "true_negatives": 47338,
+          "precision": 0.8450704225352113,
+          "recall": 0.625
+        },
+        "20": {
+          "reviews": 94,
+          "caught": 76,
+          "false_alerts": 18,
+          "missed": 20,
+          "true_negatives": 47331,
+          "precision": 0.8085106382978723,
+          "recall": 0.7916666666666666
+        },
+        "25": {
+          "reviews": 118,
+          "caught": 80,
+          "false_alerts": 38,
+          "missed": 16,
+          "true_negatives": 47311,
+          "precision": 0.6779661016949152,
+          "recall": 0.8333333333333334
+        },
+        "30": {
+          "reviews": 142,
+          "caught": 80,
+          "false_alerts": 62,
+          "missed": 16,
+          "true_negatives": 47287,
+          "precision": 0.5633802816901409,
+          "recall": 0.8333333333333334
+        },
+        "40": {
+          "reviews": 189,
+          "caught": 81,
+          "false_alerts": 108,
+          "missed": 15,
+          "true_negatives": 47241,
+          "precision": 0.42857142857142855,
+          "recall": 0.84375
+        },
+        "50": {
+          "reviews": 237,
+          "caught": 82,
+          "false_alerts": 155,
+          "missed": 14,
+          "true_negatives": 47194,
+          "precision": 0.3459915611814346,
+          "recall": 0.8541666666666666
+        },
+        "60": {
+          "reviews": 284,
+          "caught": 82,
+          "false_alerts": 202,
+          "missed": 14,
+          "true_negatives": 47147,
+          "precision": 0.2887323943661972,
+          "recall": 0.8541666666666666
+        },
+        "75": {
+          "reviews": 355,
+          "caught": 82,
+          "false_alerts": 273,
+          "missed": 14,
+          "true_negatives": 47076,
+          "precision": 0.23098591549295774,
+          "recall": 0.8541666666666666
+        },
+        "100": {
+          "reviews": 474,
+          "caught": 85,
+          "false_alerts": 389,
+          "missed": 11,
+          "true_negatives": 46960,
+          "precision": 0.17932489451476794,
+          "recall": 0.8854166666666666
+        },
+        "125": {
+          "reviews": 593,
+          "caught": 85,
+          "false_alerts": 508,
+          "missed": 11,
+          "true_negatives": 46841,
+          "precision": 0.1433389544688027,
+          "recall": 0.8854166666666666
+        },
+        "150": {
+          "reviews": 711,
+          "caught": 85,
+          "false_alerts": 626,
+          "missed": 11,
+          "true_negatives": 46723,
+          "precision": 0.11954992967651196,
+          "recall": 0.8854166666666666
+        },
+        "200": {
+          "reviews": 948,
+          "caught": 86,
+          "false_alerts": 862,
+          "missed": 10,
+          "true_negatives": 46487,
+          "precision": 0.09071729957805907,
+          "recall": 0.8958333333333334
+        }
+      }
+    },
+    "Logistic + SMOTE": {
+      "average_precision": 0.8176269183244589,
+      "roc_auc": 0.9690568966609644,
+      "budgets": {
+        "5": {
+          "reviews": 23,
+          "caught": 23,
+          "false_alerts": 0,
+          "missed": 73,
+          "true_negatives": 47349,
+          "precision": 1.0,
+          "recall": 0.23958333333333334
+        },
+        "10": {
+          "reviews": 47,
+          "caught": 46,
+          "false_alerts": 1,
+          "missed": 50,
+          "true_negatives": 47348,
+          "precision": 0.9787234042553191,
+          "recall": 0.4791666666666667
+        },
+        "15": {
+          "reviews": 71,
+          "caught": 64,
+          "false_alerts": 7,
+          "missed": 32,
+          "true_negatives": 47342,
+          "precision": 0.9014084507042254,
+          "recall": 0.6666666666666666
+        },
+        "20": {
+          "reviews": 94,
+          "caught": 74,
+          "false_alerts": 20,
+          "missed": 22,
+          "true_negatives": 47329,
+          "precision": 0.7872340425531915,
+          "recall": 0.7708333333333334
+        },
+        "25": {
+          "reviews": 118,
+          "caught": 78,
+          "false_alerts": 40,
+          "missed": 18,
+          "true_negatives": 47309,
+          "precision": 0.6610169491525424,
+          "recall": 0.8125
+        },
+        "30": {
+          "reviews": 142,
+          "caught": 80,
+          "false_alerts": 62,
+          "missed": 16,
+          "true_negatives": 47287,
+          "precision": 0.5633802816901409,
+          "recall": 0.8333333333333334
+        },
+        "40": {
+          "reviews": 189,
+          "caught": 83,
+          "false_alerts": 106,
+          "missed": 13,
+          "true_negatives": 47243,
+          "precision": 0.43915343915343913,
+          "recall": 0.8645833333333334
+        },
+        "50": {
+          "reviews": 237,
+          "caught": 84,
+          "false_alerts": 153,
+          "missed": 12,
+          "true_negatives": 47196,
+          "precision": 0.35443037974683544,
+          "recall": 0.875
+        },
+        "60": {
+          "reviews": 284,
+          "caught": 86,
+          "false_alerts": 198,
+          "missed": 10,
+          "true_negatives": 47151,
+          "precision": 0.3028169014084507,
+          "recall": 0.8958333333333334
+        },
+        "75": {
+          "reviews": 355,
+          "caught": 86,
+          "false_alerts": 269,
+          "missed": 10,
+          "true_negatives": 47080,
+          "precision": 0.24225352112676057,
+          "recall": 0.8958333333333334
+        },
+        "100": {
+          "reviews": 474,
+          "caught": 86,
+          "false_alerts": 388,
+          "missed": 10,
+          "true_negatives": 46961,
+          "precision": 0.18143459915611815,
+          "recall": 0.8958333333333334
+        },
+        "125": {
+          "reviews": 593,
+          "caught": 86,
+          "false_alerts": 507,
+          "missed": 10,
+          "true_negatives": 46842,
+          "precision": 0.14502529510961215,
+          "recall": 0.8958333333333334
+        },
+        "150": {
+          "reviews": 711,
+          "caught": 86,
+          "false_alerts": 625,
+          "missed": 10,
+          "true_negatives": 46724,
+          "precision": 0.1209563994374121,
+          "recall": 0.8958333333333334
+        },
+        "200": {
+          "reviews": 948,
+          "caught": 86,
+          "false_alerts": 862,
+          "missed": 10,
+          "true_negatives": 46487,
+          "precision": 0.09071729957805907,
+          "recall": 0.8958333333333334
+        }
+      }
+    },
+    "Random forest": {
+      "average_precision": 0.7508205130713026,
+      "roc_auc": 0.9740463323759038,
+      "budgets": {
+        "5": {
+          "reviews": 23,
+          "caught": 20,
+          "false_alerts": 3,
+          "missed": 76,
+          "true_negatives": 47346,
+          "precision": 0.8695652173913043,
+          "recall": 0.20833333333333334
+        },
+        "10": {
+          "reviews": 47,
+          "caught": 40,
+          "false_alerts": 7,
+          "missed": 56,
+          "true_negatives": 47342,
+          "precision": 0.851063829787234,
+          "recall": 0.4166666666666667
+        },
+        "15": {
+          "reviews": 71,
+          "caught": 64,
+          "false_alerts": 7,
+          "missed": 32,
+          "true_negatives": 47342,
+          "precision": 0.9014084507042254,
+          "recall": 0.6666666666666666
+        },
+        "20": {
+          "reviews": 94,
+          "caught": 78,
+          "false_alerts": 16,
+          "missed": 18,
+          "true_negatives": 47333,
+          "precision": 0.8297872340425532,
+          "recall": 0.8125
+        },
+        "25": {
+          "reviews": 118,
+          "caught": 79,
+          "false_alerts": 39,
+          "missed": 17,
+          "true_negatives": 47310,
+          "precision": 0.6694915254237288,
+          "recall": 0.8229166666666666
+        },
+        "30": {
+          "reviews": 142,
+          "caught": 79,
+          "false_alerts": 63,
+          "missed": 17,
+          "true_negatives": 47286,
+          "precision": 0.5563380281690141,
+          "recall": 0.8229166666666666
+        },
+        "40": {
+          "reviews": 189,
+          "caught": 80,
+          "false_alerts": 109,
+          "missed": 16,
+          "true_negatives": 47240,
+          "precision": 0.42328042328042326,
+          "recall": 0.8333333333333334
+        },
+        "50": {
+          "reviews": 237,
+          "caught": 80,
+          "false_alerts": 157,
+          "missed": 16,
+          "true_negatives": 47192,
+          "precision": 0.33755274261603374,
+          "recall": 0.8333333333333334
+        },
+        "60": {
+          "reviews": 284,
+          "caught": 81,
+          "false_alerts": 203,
+          "missed": 15,
+          "true_negatives": 47146,
+          "precision": 0.2852112676056338,
+          "recall": 0.84375
+        },
+        "75": {
+          "reviews": 355,
+          "caught": 82,
+          "false_alerts": 273,
+          "missed": 14,
+          "true_negatives": 47076,
+          "precision": 0.23098591549295774,
+          "recall": 0.8541666666666666
+        },
+        "100": {
+          "reviews": 474,
+          "caught": 82,
+          "false_alerts": 392,
+          "missed": 14,
+          "true_negatives": 46957,
+          "precision": 0.1729957805907173,
+          "recall": 0.8541666666666666
+        },
+        "125": {
+          "reviews": 593,
+          "caught": 82,
+          "false_alerts": 511,
+          "missed": 14,
+          "true_negatives": 46838,
+          "precision": 0.13827993254637436,
+          "recall": 0.8541666666666666
+        },
+        "150": {
+          "reviews": 711,
+          "caught": 82,
+          "false_alerts": 629,
+          "missed": 14,
+          "true_negatives": 46720,
+          "precision": 0.11533052039381153,
+          "recall": 0.8541666666666666
+        },
+        "200": {
+          "reviews": 948,
+          "caught": 84,
+          "false_alerts": 864,
+          "missed": 12,
+          "true_negatives": 46485,
+          "precision": 0.08860759493670886,
+          "recall": 0.875
+        }
+      }
+    },
+    "XGBoost": {
+      "average_precision": 0.7591086419408781,
+      "roc_auc": 0.9781293779523679,
+      "budgets": {
+        "5": {
+          "reviews": 23,
+          "caught": 22,
+          "false_alerts": 1,
+          "missed": 74,
+          "true_negatives": 47348,
+          "precision": 0.9565217391304348,
+          "recall": 0.22916666666666666
+        },
+        "10": {
+          "reviews": 47,
+          "caught": 42,
+          "false_alerts": 5,
+          "missed": 54,
+          "true_negatives": 47344,
+          "precision": 0.8936170212765957,
+          "recall": 0.4375
+        },
+        "15": {
+          "reviews": 71,
+          "caught": 61,
+          "false_alerts": 10,
+          "missed": 35,
+          "true_negatives": 47339,
+          "precision": 0.8591549295774648,
+          "recall": 0.6354166666666666
+        },
+        "20": {
+          "reviews": 94,
+          "caught": 71,
+          "false_alerts": 23,
+          "missed": 25,
+          "true_negatives": 47326,
+          "precision": 0.7553191489361702,
+          "recall": 0.7395833333333334
+        },
+        "25": {
+          "reviews": 118,
+          "caught": 79,
+          "false_alerts": 39,
+          "missed": 17,
+          "true_negatives": 47310,
+          "precision": 0.6694915254237288,
+          "recall": 0.8229166666666666
+        },
+        "30": {
+          "reviews": 142,
+          "caught": 80,
+          "false_alerts": 62,
+          "missed": 16,
+          "true_negatives": 47287,
+          "precision": 0.5633802816901409,
+          "recall": 0.8333333333333334
+        },
+        "40": {
+          "reviews": 189,
+          "caught": 81,
+          "false_alerts": 108,
+          "missed": 15,
+          "true_negatives": 47241,
+          "precision": 0.42857142857142855,
+          "recall": 0.84375
+        },
+        "50": {
+          "reviews": 237,
+          "caught": 81,
+          "false_alerts": 156,
+          "missed": 15,
+          "true_negatives": 47193,
+          "precision": 0.34177215189873417,
+          "recall": 0.84375
+        },
+        "60": {
+          "reviews": 284,
+          "caught": 81,
+          "false_alerts": 203,
+          "missed": 15,
+          "true_negatives": 47146,
+          "precision": 0.2852112676056338,
+          "recall": 0.84375
+        },
+        "75": {
+          "reviews": 355,
+          "caught": 82,
+          "false_alerts": 273,
+          "missed": 14,
+          "true_negatives": 47076,
+          "precision": 0.23098591549295774,
+          "recall": 0.8541666666666666
+        },
+        "100": {
+          "reviews": 474,
+          "caught": 82,
+          "false_alerts": 392,
+          "missed": 14,
+          "true_negatives": 46957,
+          "precision": 0.1729957805907173,
+          "recall": 0.8541666666666666
+        },
+        "125": {
+          "reviews": 593,
+          "caught": 82,
+          "false_alerts": 511,
+          "missed": 14,
+          "true_negatives": 46838,
+          "precision": 0.13827993254637436,
+          "recall": 0.8541666666666666
+        },
+        "150": {
+          "reviews": 711,
+          "caught": 82,
+          "false_alerts": 629,
+          "missed": 14,
+          "true_negatives": 46720,
+          "precision": 0.11533052039381153,
+          "recall": 0.8541666666666666
+        },
+        "200": {
+          "reviews": 948,
+          "caught": 83,
+          "false_alerts": 865,
+          "missed": 13,
+          "true_negatives": 46484,
+          "precision": 0.08755274261603375,
+          "recall": 0.8645833333333334
+        }
+      }
+    }
   },
-  "XGBoost": {
-    "roc_auc": 0.9744,
-    "precision": 0.5101,
-    "recall": 0.8,
-    "f1": 0.623
+  "selected": "Logistic + SMOTE",
+  "test": {
+    "Logistic": {
+      "average_precision": 0.7100920410653435,
+      "roc_auc": 0.9653159522487271,
+      "budgets": {
+        "5": {
+          "reviews": 46,
+          "caught": 44,
+          "false_alerts": 2,
+          "missed": 71,
+          "true_negatives": 92459,
+          "precision": 0.9565217391304348,
+          "recall": 0.3826086956521739
+        },
+        "10": {
+          "reviews": 92,
+          "caught": 78,
+          "false_alerts": 14,
+          "missed": 37,
+          "true_negatives": 92447,
+          "precision": 0.8478260869565217,
+          "recall": 0.6782608695652174
+        },
+        "15": {
+          "reviews": 138,
+          "caught": 88,
+          "false_alerts": 50,
+          "missed": 27,
+          "true_negatives": 92411,
+          "precision": 0.6376811594202898,
+          "recall": 0.7652173913043478
+        },
+        "20": {
+          "reviews": 185,
+          "caught": 91,
+          "false_alerts": 94,
+          "missed": 24,
+          "true_negatives": 92367,
+          "precision": 0.4918918918918919,
+          "recall": 0.7913043478260869
+        },
+        "25": {
+          "reviews": 231,
+          "caught": 93,
+          "false_alerts": 138,
+          "missed": 22,
+          "true_negatives": 92323,
+          "precision": 0.4025974025974026,
+          "recall": 0.808695652173913
+        },
+        "30": {
+          "reviews": 277,
+          "caught": 95,
+          "false_alerts": 182,
+          "missed": 20,
+          "true_negatives": 92279,
+          "precision": 0.34296028880866425,
+          "recall": 0.8260869565217391
+        },
+        "40": {
+          "reviews": 370,
+          "caught": 96,
+          "false_alerts": 274,
+          "missed": 19,
+          "true_negatives": 92187,
+          "precision": 0.2594594594594595,
+          "recall": 0.8347826086956521
+        },
+        "50": {
+          "reviews": 462,
+          "caught": 97,
+          "false_alerts": 365,
+          "missed": 18,
+          "true_negatives": 92096,
+          "precision": 0.20995670995670995,
+          "recall": 0.8434782608695652
+        },
+        "60": {
+          "reviews": 555,
+          "caught": 97,
+          "false_alerts": 458,
+          "missed": 18,
+          "true_negatives": 92003,
+          "precision": 0.17477477477477477,
+          "recall": 0.8434782608695652
+        },
+        "75": {
+          "reviews": 694,
+          "caught": 97,
+          "false_alerts": 597,
+          "missed": 18,
+          "true_negatives": 91864,
+          "precision": 0.13976945244956773,
+          "recall": 0.8434782608695652
+        },
+        "100": {
+          "reviews": 925,
+          "caught": 97,
+          "false_alerts": 828,
+          "missed": 18,
+          "true_negatives": 91633,
+          "precision": 0.10486486486486486,
+          "recall": 0.8434782608695652
+        },
+        "125": {
+          "reviews": 1157,
+          "caught": 97,
+          "false_alerts": 1060,
+          "missed": 18,
+          "true_negatives": 91401,
+          "precision": 0.08383751080380294,
+          "recall": 0.8434782608695652
+        },
+        "150": {
+          "reviews": 1388,
+          "caught": 98,
+          "false_alerts": 1290,
+          "missed": 17,
+          "true_negatives": 91171,
+          "precision": 0.07060518731988473,
+          "recall": 0.8521739130434782
+        },
+        "200": {
+          "reviews": 1851,
+          "caught": 99,
+          "false_alerts": 1752,
+          "missed": 16,
+          "true_negatives": 90709,
+          "precision": 0.05348460291734198,
+          "recall": 0.8608695652173913
+        }
+      }
+    },
+    "Logistic + SMOTE": {
+      "average_precision": 0.779015798362112,
+      "roc_auc": 0.9581231663831942,
+      "budgets": {
+        "5": {
+          "reviews": 46,
+          "caught": 46,
+          "false_alerts": 0,
+          "missed": 69,
+          "true_negatives": 92461,
+          "precision": 1.0,
+          "recall": 0.4
+        },
+        "10": {
+          "reviews": 92,
+          "caught": 78,
+          "false_alerts": 14,
+          "missed": 37,
+          "true_negatives": 92447,
+          "precision": 0.8478260869565217,
+          "recall": 0.6782608695652174
+        },
+        "15": {
+          "reviews": 138,
+          "caught": 87,
+          "false_alerts": 51,
+          "missed": 28,
+          "true_negatives": 92410,
+          "precision": 0.6304347826086957,
+          "recall": 0.7565217391304347
+        },
+        "20": {
+          "reviews": 185,
+          "caught": 91,
+          "false_alerts": 94,
+          "missed": 24,
+          "true_negatives": 92367,
+          "precision": 0.4918918918918919,
+          "recall": 0.7913043478260869
+        },
+        "25": {
+          "reviews": 231,
+          "caught": 93,
+          "false_alerts": 138,
+          "missed": 22,
+          "true_negatives": 92323,
+          "precision": 0.4025974025974026,
+          "recall": 0.808695652173913
+        },
+        "30": {
+          "reviews": 277,
+          "caught": 94,
+          "false_alerts": 183,
+          "missed": 21,
+          "true_negatives": 92278,
+          "precision": 0.33935018050541516,
+          "recall": 0.8173913043478261
+        },
+        "40": {
+          "reviews": 370,
+          "caught": 97,
+          "false_alerts": 273,
+          "missed": 18,
+          "true_negatives": 92188,
+          "precision": 0.26216216216216215,
+          "recall": 0.8434782608695652
+        },
+        "50": {
+          "reviews": 462,
+          "caught": 97,
+          "false_alerts": 365,
+          "missed": 18,
+          "true_negatives": 92096,
+          "precision": 0.20995670995670995,
+          "recall": 0.8434782608695652
+        },
+        "60": {
+          "reviews": 555,
+          "caught": 98,
+          "false_alerts": 457,
+          "missed": 17,
+          "true_negatives": 92004,
+          "precision": 0.17657657657657658,
+          "recall": 0.8521739130434782
+        },
+        "75": {
+          "reviews": 694,
+          "caught": 98,
+          "false_alerts": 596,
+          "missed": 17,
+          "true_negatives": 91865,
+          "precision": 0.14121037463976946,
+          "recall": 0.8521739130434782
+        },
+        "100": {
+          "reviews": 925,
+          "caught": 98,
+          "false_alerts": 827,
+          "missed": 17,
+          "true_negatives": 91634,
+          "precision": 0.10594594594594595,
+          "recall": 0.8521739130434782
+        },
+        "125": {
+          "reviews": 1157,
+          "caught": 99,
+          "false_alerts": 1058,
+          "missed": 16,
+          "true_negatives": 91403,
+          "precision": 0.08556611927398444,
+          "recall": 0.8608695652173913
+        },
+        "150": {
+          "reviews": 1388,
+          "caught": 99,
+          "false_alerts": 1289,
+          "missed": 16,
+          "true_negatives": 91172,
+          "precision": 0.07132564841498559,
+          "recall": 0.8608695652173913
+        },
+        "200": {
+          "reviews": 1851,
+          "caught": 99,
+          "false_alerts": 1752,
+          "missed": 16,
+          "true_negatives": 90709,
+          "precision": 0.05348460291734198,
+          "recall": 0.8608695652173913
+        }
+      }
+    },
+    "Random forest": {
+      "average_precision": 0.7913830022987782,
+      "roc_auc": 0.97047394365568,
+      "budgets": {
+        "5": {
+          "reviews": 46,
+          "caught": 46,
+          "false_alerts": 0,
+          "missed": 69,
+          "true_negatives": 92461,
+          "precision": 1.0,
+          "recall": 0.4
+        },
+        "10": {
+          "reviews": 92,
+          "caught": 84,
+          "false_alerts": 8,
+          "missed": 31,
+          "true_negatives": 92453,
+          "precision": 0.9130434782608695,
+          "recall": 0.7304347826086957
+        },
+        "15": {
+          "reviews": 138,
+          "caught": 90,
+          "false_alerts": 48,
+          "missed": 25,
+          "true_negatives": 92413,
+          "precision": 0.6521739130434783,
+          "recall": 0.782608695652174
+        },
+        "20": {
+          "reviews": 185,
+          "caught": 91,
+          "false_alerts": 94,
+          "missed": 24,
+          "true_negatives": 92367,
+          "precision": 0.4918918918918919,
+          "recall": 0.7913043478260869
+        },
+        "25": {
+          "reviews": 231,
+          "caught": 93,
+          "false_alerts": 138,
+          "missed": 22,
+          "true_negatives": 92323,
+          "precision": 0.4025974025974026,
+          "recall": 0.808695652173913
+        },
+        "30": {
+          "reviews": 277,
+          "caught": 93,
+          "false_alerts": 184,
+          "missed": 22,
+          "true_negatives": 92277,
+          "precision": 0.33574007220216606,
+          "recall": 0.808695652173913
+        },
+        "40": {
+          "reviews": 370,
+          "caught": 94,
+          "false_alerts": 276,
+          "missed": 21,
+          "true_negatives": 92185,
+          "precision": 0.25405405405405407,
+          "recall": 0.8173913043478261
+        },
+        "50": {
+          "reviews": 462,
+          "caught": 94,
+          "false_alerts": 368,
+          "missed": 21,
+          "true_negatives": 92093,
+          "precision": 0.20346320346320346,
+          "recall": 0.8173913043478261
+        },
+        "60": {
+          "reviews": 555,
+          "caught": 94,
+          "false_alerts": 461,
+          "missed": 21,
+          "true_negatives": 92000,
+          "precision": 0.16936936936936936,
+          "recall": 0.8173913043478261
+        },
+        "75": {
+          "reviews": 694,
+          "caught": 94,
+          "false_alerts": 600,
+          "missed": 21,
+          "true_negatives": 91861,
+          "precision": 0.13544668587896252,
+          "recall": 0.8173913043478261
+        },
+        "100": {
+          "reviews": 925,
+          "caught": 94,
+          "false_alerts": 831,
+          "missed": 21,
+          "true_negatives": 91630,
+          "precision": 0.10162162162162162,
+          "recall": 0.8173913043478261
+        },
+        "125": {
+          "reviews": 1157,
+          "caught": 94,
+          "false_alerts": 1063,
+          "missed": 21,
+          "true_negatives": 91398,
+          "precision": 0.08124459809853068,
+          "recall": 0.8173913043478261
+        },
+        "150": {
+          "reviews": 1388,
+          "caught": 96,
+          "false_alerts": 1292,
+          "missed": 19,
+          "true_negatives": 91169,
+          "precision": 0.069164265129683,
+          "recall": 0.8347826086956521
+        },
+        "200": {
+          "reviews": 1851,
+          "caught": 98,
+          "false_alerts": 1753,
+          "missed": 17,
+          "true_negatives": 90708,
+          "precision": 0.05294435440302539,
+          "recall": 0.8521739130434782
+        }
+      }
+    },
+    "XGBoost": {
+      "average_precision": 0.7596368381092574,
+      "roc_auc": 0.9681277605646188,
+      "budgets": {
+        "5": {
+          "reviews": 46,
+          "caught": 46,
+          "false_alerts": 0,
+          "missed": 69,
+          "true_negatives": 92461,
+          "precision": 1.0,
+          "recall": 0.4
+        },
+        "10": {
+          "reviews": 92,
+          "caught": 83,
+          "false_alerts": 9,
+          "missed": 32,
+          "true_negatives": 92452,
+          "precision": 0.9021739130434783,
+          "recall": 0.7217391304347827
+        },
+        "15": {
+          "reviews": 138,
+          "caught": 88,
+          "false_alerts": 50,
+          "missed": 27,
+          "true_negatives": 92411,
+          "precision": 0.6376811594202898,
+          "recall": 0.7652173913043478
+        },
+        "20": {
+          "reviews": 185,
+          "caught": 89,
+          "false_alerts": 96,
+          "missed": 26,
+          "true_negatives": 92365,
+          "precision": 0.4810810810810811,
+          "recall": 0.7739130434782608
+        },
+        "25": {
+          "reviews": 231,
+          "caught": 90,
+          "false_alerts": 141,
+          "missed": 25,
+          "true_negatives": 92320,
+          "precision": 0.38961038961038963,
+          "recall": 0.782608695652174
+        },
+        "30": {
+          "reviews": 277,
+          "caught": 90,
+          "false_alerts": 187,
+          "missed": 25,
+          "true_negatives": 92274,
+          "precision": 0.3249097472924188,
+          "recall": 0.782608695652174
+        },
+        "40": {
+          "reviews": 370,
+          "caught": 90,
+          "false_alerts": 280,
+          "missed": 25,
+          "true_negatives": 92181,
+          "precision": 0.24324324324324326,
+          "recall": 0.782608695652174
+        },
+        "50": {
+          "reviews": 462,
+          "caught": 91,
+          "false_alerts": 371,
+          "missed": 24,
+          "true_negatives": 92090,
+          "precision": 0.19696969696969696,
+          "recall": 0.7913043478260869
+        },
+        "60": {
+          "reviews": 555,
+          "caught": 92,
+          "false_alerts": 463,
+          "missed": 23,
+          "true_negatives": 91998,
+          "precision": 0.16576576576576577,
+          "recall": 0.8
+        },
+        "75": {
+          "reviews": 694,
+          "caught": 93,
+          "false_alerts": 601,
+          "missed": 22,
+          "true_negatives": 91860,
+          "precision": 0.1340057636887608,
+          "recall": 0.808695652173913
+        },
+        "100": {
+          "reviews": 925,
+          "caught": 93,
+          "false_alerts": 832,
+          "missed": 22,
+          "true_negatives": 91629,
+          "precision": 0.10054054054054054,
+          "recall": 0.808695652173913
+        },
+        "125": {
+          "reviews": 1157,
+          "caught": 93,
+          "false_alerts": 1064,
+          "missed": 22,
+          "true_negatives": 91397,
+          "precision": 0.08038029386343994,
+          "recall": 0.808695652173913
+        },
+        "150": {
+          "reviews": 1388,
+          "caught": 93,
+          "false_alerts": 1295,
+          "missed": 22,
+          "true_negatives": 91166,
+          "precision": 0.0670028818443804,
+          "recall": 0.808695652173913
+        },
+        "200": {
+          "reviews": 1851,
+          "caught": 94,
+          "false_alerts": 1757,
+          "missed": 21,
+          "true_negatives": 90704,
+          "precision": 0.050783360345759046,
+          "recall": 0.8173913043478261
+        }
+      }
+    }
+  },
+  "validation_threshold": 0.4116126716416272,
+  "fixed_threshold_test": {
+    "reviews": 464,
+    "caught": 97,
+    "false_alerts": 367,
+    "missed": 18,
+    "true_negatives": 92094,
+    "precision": 0.20905172413793102,
+    "recall": 0.8434782608695652
+  },
+  "deduplicated_test": {
+    "average_precision": 0.7791765327776522,
+    "roc_auc": 0.95771852473371,
+    "budgets": {
+      "5": {
+        "reviews": 46,
+        "caught": 46,
+        "false_alerts": 0,
+        "missed": 68,
+        "true_negatives": 92084,
+        "precision": 1.0,
+        "recall": 0.40350877192982454
+      },
+      "10": {
+        "reviews": 92,
+        "caught": 78,
+        "false_alerts": 14,
+        "missed": 36,
+        "true_negatives": 92070,
+        "precision": 0.8478260869565217,
+        "recall": 0.6842105263157895
+      },
+      "15": {
+        "reviews": 138,
+        "caught": 87,
+        "false_alerts": 51,
+        "missed": 27,
+        "true_negatives": 92033,
+        "precision": 0.6304347826086957,
+        "recall": 0.7631578947368421
+      },
+      "20": {
+        "reviews": 184,
+        "caught": 91,
+        "false_alerts": 93,
+        "missed": 23,
+        "true_negatives": 91991,
+        "precision": 0.4945652173913043,
+        "recall": 0.7982456140350878
+      },
+      "25": {
+        "reviews": 230,
+        "caught": 92,
+        "false_alerts": 138,
+        "missed": 22,
+        "true_negatives": 91946,
+        "precision": 0.4,
+        "recall": 0.8070175438596491
+      },
+      "30": {
+        "reviews": 276,
+        "caught": 93,
+        "false_alerts": 183,
+        "missed": 21,
+        "true_negatives": 91901,
+        "precision": 0.33695652173913043,
+        "recall": 0.8157894736842105
+      },
+      "40": {
+        "reviews": 368,
+        "caught": 96,
+        "false_alerts": 272,
+        "missed": 18,
+        "true_negatives": 91812,
+        "precision": 0.2608695652173913,
+        "recall": 0.8421052631578947
+      },
+      "50": {
+        "reviews": 460,
+        "caught": 96,
+        "false_alerts": 364,
+        "missed": 18,
+        "true_negatives": 91720,
+        "precision": 0.20869565217391303,
+        "recall": 0.8421052631578947
+      },
+      "60": {
+        "reviews": 553,
+        "caught": 97,
+        "false_alerts": 456,
+        "missed": 17,
+        "true_negatives": 91628,
+        "precision": 0.17540687160940324,
+        "recall": 0.8508771929824561
+      },
+      "75": {
+        "reviews": 691,
+        "caught": 97,
+        "false_alerts": 594,
+        "missed": 17,
+        "true_negatives": 91490,
+        "precision": 0.14037626628075253,
+        "recall": 0.8508771929824561
+      },
+      "100": {
+        "reviews": 921,
+        "caught": 97,
+        "false_alerts": 824,
+        "missed": 17,
+        "true_negatives": 91260,
+        "precision": 0.10532030401737243,
+        "recall": 0.8508771929824561
+      },
+      "125": {
+        "reviews": 1152,
+        "caught": 98,
+        "false_alerts": 1054,
+        "missed": 16,
+        "true_negatives": 91030,
+        "precision": 0.08506944444444445,
+        "recall": 0.8596491228070176
+      },
+      "150": {
+        "reviews": 1382,
+        "caught": 98,
+        "false_alerts": 1284,
+        "missed": 16,
+        "true_negatives": 90800,
+        "precision": 0.07091172214182344,
+        "recall": 0.8596491228070176
+      },
+      "200": {
+        "reviews": 1843,
+        "caught": 98,
+        "false_alerts": 1745,
+        "missed": 16,
+        "true_negatives": 90339,
+        "precision": 0.05317417254476397,
+        "recall": 0.8596491228070176
+      }
+    }
   }
 }

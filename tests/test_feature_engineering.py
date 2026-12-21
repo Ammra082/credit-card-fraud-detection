@@ -1,155 +1,78 @@
-"""
-Unit Tests for Feature Engineering Module
-=========================================
-Tests for feature creation functions to ensure
-correctness and edge case handling.
-"""
-
-import pytest
-import pandas as pd
+"""Tests for the input contract, transformations and training boundary."""
+import joblib
 import numpy as np
-import sys
-import os
+import pandas as pd
+import pytest
 
-# Add project root to path
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from src.feature_engineering import (
-    scale_amount,
-    create_time_features,
-    create_amount_features,
-    create_interaction_features,
-    run_feature_engineering,
-)
+from src.data_loader import INPUTS, time_split, validate
+from src.feature_engineering import run_feature_engineering
+from src.model_training import candidate_models
 
 
 @pytest.fixture
-def sample_transaction_df():
-    """Create a minimal sample transaction DataFrame for testing."""
-    np.random.seed(42)
-    n = 100
-    data = {
-        'Time': np.random.uniform(0, 172800, n),  # 2 days in seconds
-        'Amount': np.random.exponential(50, n),
-        'Class': np.concatenate([np.zeros(95), np.ones(5)]).astype(int),
-    }
-    # Add PCA features V1-V28
-    for i in range(1, 29):
-        data[f'V{i}'] = np.random.randn(n)
-    
-    return pd.DataFrame(data)
+def rows():
+    frame = pd.DataFrame(np.random.default_rng(1).normal(size=(200, len(INPUTS))), columns=INPUTS)
+    frame["Time"] = np.arange(200) * 864
+    frame["Amount"] = np.arange(200)
+    frame["Class"] = (np.arange(200) % 20 == 0).astype(int)
+    return frame
 
 
-class TestScaleAmount:
-    """Tests for the scale_amount function."""
-    
-    def test_robust_scaler_output_shape(self, sample_transaction_df):
-        df_scaled, scaler = scale_amount(sample_transaction_df, method='robust')
-        assert 'Amount_scaled' in df_scaled.columns
-        assert len(df_scaled) == len(sample_transaction_df)
-    
-    def test_standard_scaler_output_shape(self, sample_transaction_df):
-        df_scaled, scaler = scale_amount(sample_transaction_df, method='standard')
-        assert 'Amount_scaled' in df_scaled.columns
-    
-    def test_standard_scaler_zero_mean(self, sample_transaction_df):
-        df_scaled, _ = scale_amount(sample_transaction_df, method='standard')
-        assert abs(df_scaled['Amount_scaled'].mean()) < 0.01  # approximately zero mean
-    
-    def test_original_amount_preserved(self, sample_transaction_df):
-        df_scaled, _ = scale_amount(sample_transaction_df)
-        assert 'Amount' in df_scaled.columns  # original column still exists
-        pd.testing.assert_series_equal(df_scaled['Amount'], sample_transaction_df['Amount'])
+@pytest.mark.parametrize("col,value", [("Time", -1), ("Amount", -1), ("Class", 2),
+                                       ("V1", np.inf), ("Class", np.nan), ("Amount", np.nan)])
+def test_reject_bad_input(rows, col, value):
+    rows.loc[0, col] = value
+    with pytest.raises(ValueError):
+        validate(rows)
 
 
-class TestTimeFeatures:
-    """Tests for the create_time_features function."""
-    
-    def test_hour_range(self, sample_transaction_df):
-        df_feat = create_time_features(sample_transaction_df)
-        assert df_feat['Hour'].min() >= 0
-        assert df_feat['Hour'].max() <= 23
-    
-    def test_is_night_binary(self, sample_transaction_df):
-        df_feat = create_time_features(sample_transaction_df)
-        assert set(df_feat['Is_Night'].unique()).issubset({0, 1})
-    
-    def test_night_hours_correct(self):
-        """Verify that hours 22-23 and 0-5 are flagged as night."""
-        df = pd.DataFrame({
-            'Time': [0, 3600*3, 3600*12, 3600*22, 3600*23],  # hours 0, 3, 12, 22, 23
-            'Amount': [100]*5, 'Class': [0]*5,
-        })
-        for i in range(1, 29):
-            df[f'V{i}'] = 0.0
-        
-        df_feat = create_time_features(df)
-        expected = [1, 1, 0, 1, 1]  # 0,3=night; 12=day; 22,23=night
-        assert df_feat['Is_Night'].tolist() == expected
-    
-    def test_cyclical_encoding_range(self, sample_transaction_df):
-        df_feat = create_time_features(sample_transaction_df)
-        assert df_feat['Hour_sin'].min() >= -1.0
-        assert df_feat['Hour_sin'].max() <= 1.0
-        assert df_feat['Hour_cos'].min() >= -1.0
-        assert df_feat['Hour_cos'].max() <= 1.0
+def test_missing_column(rows):
+    with pytest.raises(ValueError):
+        validate(rows.drop(columns="V4"))
 
 
-class TestAmountFeatures:
-    """Tests for the create_amount_features function."""
-    
-    def test_log_amount_positive(self, sample_transaction_df):
-        df_feat = create_amount_features(sample_transaction_df)
-        assert (df_feat['Amount_log'] >= 0).all()
-    
-    def test_small_amount_detection(self):
-        df = pd.DataFrame({
-            'Time': [0, 1, 2], 'Amount': [0.50, 1.00, 100.00], 'Class': [0, 0, 0],
-        })
-        for i in range(1, 29):
-            df[f'V{i}'] = 0.0
-        
-        df_feat = create_amount_features(df)
-        assert df_feat['Is_Small_Amount'].tolist() == [1, 0, 0]
-    
-    def test_round_amount_detection(self):
-        df = pd.DataFrame({
-            'Time': [0, 1, 2], 'Amount': [100.00, 99.99, 50.00], 'Class': [0, 0, 0],
-        })
-        for i in range(1, 29):
-            df[f'V{i}'] = 0.0
-        
-        df_feat = create_amount_features(df)
-        assert df_feat['Is_Round_Amount'].tolist() == [1, 0, 1]
+def test_no_boundary_overlap(rows):
+    validate(rows)
+    parts = time_split(rows)
+    assert [len(d) for d in parts.values()] == [100, 50, 50]
+    assert parts["validation"].Time.min() == 86400
+    assert parts["test"].Time.min() == 129600
+    pd.testing.assert_frame_equal(pd.concat(parts.values()), rows)
 
 
-class TestInteractionFeatures:
-    """Tests for the create_interaction_features function."""
-    
-    def test_interaction_columns_created(self, sample_transaction_df):
-        df_feat = create_interaction_features(sample_transaction_df)
-        expected_cols = ['V14_x_V12', 'V14_x_V10', 'V17_x_V14', 'V_magnitude']
-        for col in expected_cols:
-            assert col in df_feat.columns
-    
-    def test_magnitude_non_negative(self, sample_transaction_df):
-        df_feat = create_interaction_features(sample_transaction_df)
-        assert (df_feat['V_magnitude'] >= 0).all()
+def test_empty_test_window(rows):
+    with pytest.raises(ValueError):
+        time_split(rows[:150])
 
 
-class TestFullPipeline:
-    """Tests for the complete feature engineering pipeline."""
-    
-    def test_pipeline_runs_without_error(self, sample_transaction_df):
-        df_feat = run_feature_engineering(sample_transaction_df)
-        assert len(df_feat) == len(sample_transaction_df)
-    
-    def test_pipeline_drops_original_columns(self, sample_transaction_df):
-        df_feat = run_feature_engineering(sample_transaction_df, drop_original=True)
-        assert 'Time' not in df_feat.columns
-        assert 'Amount' not in df_feat.columns
-    
-    def test_pipeline_keeps_original_columns(self, sample_transaction_df):
-        df_feat = run_feature_engineering(sample_transaction_df, drop_original=False)
-        assert 'Time' in df_feat.columns
-        assert 'Amount' in df_feat.columns
+def test_features_are_row_local(rows):
+    full = run_feature_engineering(rows)
+    pd.testing.assert_frame_equal(full.iloc[:10], run_feature_engineering(rows.iloc[:10]))
+    assert not {"Time", "Class", "Is_Night"}.intersection(full)
+    assert full.shape == (200, 36)
+    assert full.Amount_log.iat[0] == 0
+    assert (full.V_magnitude >= 0).all()
+    assert np.allclose(full.V14_x_V12, rows.V14 * rows.V12)
+    assert np.allclose(full.Phase_sin ** 2 + full.Phase_cos ** 2, 1)
+
+
+@pytest.mark.parametrize("name", ["Logistic", "Logistic + SMOTE", "Random forest", "XGBoost"])
+def test_pipeline_round_trip(rows, tmp_path, name):
+    train = rows.iloc[:160]
+    test = rows.iloc[160:][INPUTS].copy()
+    test["Amount"] = 1e6
+    pipe = dict(candidate_models(train.Class))[name]
+    if name in ("Random forest", "XGBoost"):
+        pipe.set_params(model__n_jobs=1, model__n_estimators=3)
+    pipe.fit(train[INPUTS], train.Class)
+    scores = pipe.predict_proba(test)
+    assert scores.shape == (40, 2)
+    if "scaler" in pipe.named_steps:
+        scaler = pipe.named_steps["scaler"]
+        assert scaler.n_samples_seen_ == len(train)
+        assert scaler.mean_[28] == train.Amount.mean()
+    if name == "Logistic + SMOTE":
+        assert pipe.named_steps["oversample"].sampling_strategy_[1] > 0
+    joblib.dump(pipe, tmp_path / "pipeline.joblib")
+    restored = joblib.load(tmp_path / "pipeline.joblib")
+    assert np.allclose(restored.predict_proba(test), scores)

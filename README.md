@@ -1,119 +1,78 @@
-# Credit Card Fraud Detection Pipeline
+# How many credit card alerts are worth reviewing?
 
-An end-to-end machine learning pipeline for detecting fraudulent credit card transactions, built to simulate a real-world fraud detection workflow at a payment processing platform.
+**Ammara Tariq** · Data science case study · Python, SQL, scikit-learn, XGBoost and SHAP
 
-## Project Overview
+If a fraud team can investigate **50 transactions per 10,000**, which ones should it review? I ranked transactions in a historical batch and measured how much fraud the queue contained at different staffing levels.
 
-This project addresses the challenge of identifying fraudulent transactions in a highly imbalanced dataset (only 0.17% fraud rate) containing 284,807 transactions. The pipeline covers the full data science lifecycle:
+In the final 12 hours, the selected model flagged **97 of 115 frauds** in 462 reviews. Cutting the queue to 231 reviews still surfaced 93. The second half of the queue contained four frauds and 227 legitimate payments.
 
-1. **SQL Data Pipeline** -- Extract and aggregate transaction data using window functions, CTEs, and aggregations
-2. **Exploratory Data Analysis** -- Analyze class imbalance, transaction distributions, time-based fraud patterns, and feature correlations
-3. **Feature Engineering** -- Create 14 new features including time-based, amount-based, and interaction features
-4. **Model Training** -- Train Logistic Regression, Random Forest, and XGBoost with SMOTE oversampling
-5. **Model Evaluation** -- Evaluate using Precision-Recall, AUC-ROC, confusion matrices, and classification reports
-6. **Interpretability** -- SHAP-based feature importance and impact analysis
+![Review workload against labelled frauds found](reports/figures/review_capacity.png)
 
-## Key Results
+**Explore the [interactive dashboard](reports/dashboard.html)** by downloading the HTML file and opening it in a browser. It works offline. Switch models and budgets, then try different review costs. [Model comparison](reports/model_comparison.csv) · [All metrics](reports/all_metrics.json) · [Technical walkthrough](WALKTHROUGH.md)
 
-| Model | ROC-AUC | Avg Precision | Precision | Recall | F1-Score |
-|-------|---------|---------------|-----------|--------|----------|
-| Random Forest | 0.9795 | 0.7887 | 0.5923 | 0.8105 | 0.6844 |
-| XGBoost | 0.9744 | 0.7754 | 0.5101 | 0.8000 | 0.6230 |
-| Logistic Regression | 0.9310 | 0.6744 | 0.0641 | 0.8421 | 0.1191 |
+## The decision
 
-The best model (Random Forest) achieves **0.98 AUC-ROC** and **81% recall**, correctly identifying 4 out of 5 fraudulent transactions while maintaining 59% precision.
+Start with a pilot comparing 25 and 50 reviews per 10,000 on fresh data. Measure review time, confirmed recoveries and customer disruption before staffing the larger queue. These are hypothetical capacity limits. No payments were actually blocked.
 
-## Project Structure
+| Reviews per 10,000 | Cases reviewed | Fraud found | False alerts | Fraud missed | Precision | Recall |
+|---:|---:|---:|---:|---:|---:|---:|
+| 25 | 231 | 93 | 138 | 22 | 40.3% | 80.9% |
+| **50** | **462** | **97** | **365** | **18** | **21.0%** | **84.3%** |
+| 100 | 925 | 98 | 827 | 17 | 10.6% | 85.2% |
 
-```
-credit-card-fraud-detection/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── data/                              # Place dataset here (not tracked by git)
-│   └── creditcard.csv
-├── sql/
-│   ├── create_tables.sql              # Schema definitions
-│   ├── extract_transactions.sql       # Data extraction and analysis queries
-│   └── feature_aggregations.sql       # SQL-based feature engineering (window functions, CTEs)
-├── src/
-│   ├── __init__.py
-│   ├── data_loader.py                 # Load, inspect, clean, and split data
-│   ├── feature_engineering.py         # Feature creation functions (14 engineered features)
-│   ├── model_training.py              # Model training with SMOTE and class balancing
-│   ├── evaluation.py                  # Evaluation metrics, ROC/PR curves, confusion matrices
-│   └── utils.py                       # Helper utilities (serialization, formatting)
-├── notebooks/
-│   └── 01_eda_and_modeling.py         # Main analysis pipeline (Jupyter-compatible)
-├── tests/
-│   ├── __init__.py
-│   ├── test_feature_engineering.py    # 16 unit tests for feature engineering
-│   └── test_utils.py                  # 12 unit tests for utility functions
-└── reports/                           # Generated outputs
-    ├── model_comparison.csv
-    ├── all_metrics.json
-    ├── random_forest_fraud_detector_model.pkl
-    └── figures/                       # 10+ generated visualizations
-```
+At a hypothetical cost of 4 units per review, the extra 231 reviews cost 924 units. The four additional frauds would each need to yield **231 units in average net recovery** to break even before customer friction. Actual recovery and operating costs are unknown.
 
-## Quick Start
+## What I tested
 
-### 1. Setup Environment
-```bash
-python -m venv venv
-source venv/bin/activate        # Linux/Mac
-venv\Scripts\activate           # Windows
-pip install -r requirements.txt
-```
+The [ULB credit card dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) contains 284,807 transactions over about two days in September 2013, including 492 frauds (0.173%). A classifier that always predicts legitimate would be 99.83% accurate and catch zero frauds.
 
-### 2. Download Dataset
-Download from [Kaggle - Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) and place `creditcard.csv` in the `data/` folder.
+| Elapsed hours | Role | Transactions | Frauds |
+|---|---|---:|---:|
+| 0 to under 24 | Fit transformations and models | 144,786 | 281 |
+| 24 to under 36 | Choose a model and score cutoff | 47,445 | 96 |
+| 36 onward | Evaluate the frozen selection | 92,576 | 115 |
 
-### 3. Run Tests
-```bash
-pytest tests/ -v
+I compared four pipelines at the same review capacity. The selection rule was most validation frauds caught in the highest-scored 0.5% of records, with validation average precision as a tiebreaker. The validation queue held 237 transactions. Models were kept fixed for the test period.
+
+| Pipeline | Validation frauds caught | Test frauds caught | Test average precision | Test ROC-AUC |
+|---|---:|---:|---:|---:|
+| Weighted logistic regression | 82 | 97 | 0.710 | 0.965 |
+| **Logistic regression + SMOTE** | **84** | **97** | **0.779** | **0.958** |
+| Balanced random forest | 80 | 94 | 0.791 | 0.970 |
+| Weighted XGBoost | 81 | 91 | 0.760 | 0.968 |
+
+The two logistic pipelines tied on test catches. Random forest ranked best by test average precision across thresholds. At the chosen workload it found three fewer frauds. The differences are small enough to warrant further testing.
+
+![Precision versus recall across four models](reports/figures/precision_recall.png)
+
+## What the errors reveal
+
+- **Queue size and thresholds answer different questions.** Retrospective ranking guarantees the review cap. Applying the validation score cutoff of 0.4116 to individual test records produced 464 alerts and 97 hits. A fixed cutoff can exceed a staffing limit. Scores are uncalibrated.
+- **The misses deserve attention.** Median transaction amount was 21.21 among the 18 missed frauds and 4.69 among the 97 flagged frauds. Counting cases and minimizing financial exposure can lead to different decisions. [Error breakdown](reports/error_analysis.csv)
+- **Duplicate sensitivity.** With 378 repeated test rows excluded and the same fitted model, the queue contained 96 of 114 frauds in 460 reviews (84.2% recall). The main run keeps all records because there is no purchase identifier to resolve repeats.
+- **Exploration.** In the first day, 141 of 281 frauds involved amounts below 10, though that band accounted for about a third of transactions. See [amount bands](reports/amount_summary.csv), [elapsed hours](reports/hourly_summary.csv) and [prior transaction windows](sql/feature_aggregations.sql). SQL is exploratory and separate from the Python features.
+
+## What influenced the scores?
+
+![Mean absolute SHAP contributions for the selected model](reports/figures/shap.png)
+
+V4, V14 and V12 had the largest average absolute contributions in a seeded sample of 1,000 test rows. The features are anonymized PCA components. Attributions describe the model's score, and the independent-feature assumption can redistribute importance among correlated inputs. They cannot identify a particular merchant or establish a cause.
+
+## Reproduce the analysis
+
+Use Python 3.10 on a 64-bit system. From the project root, put the original Kaggle file at `data/creditcard.csv`. Its SHA-256 fingerprint is in [the metrics file](reports/all_metrics.json). No dataset or executable model is distributed.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe notebooks/01_eda_and_modeling.py
 ```
 
-### 4. Run the Full Pipeline
-```bash
-python notebooks/01_eda_and_modeling.py
-```
+On Linux or macOS, use `.venv/bin/python` in place of the Windows environment path. Tests use small synthetic inputs and the published reports. Training requires the original data. The script runs SQLite summaries, fits the pipelines and writes the charts, CSVs and offline dashboard into `reports/`. The model with its preprocessing and score cutoff, plus unaggregated scores, stay under ignored `artifacts/`. Only load artifacts generated locally from trusted code.
 
-This generates all evaluation plots, model comparison tables, SHAP interpretability charts, and saves the trained model to `reports/`.
+## Limits and next experiment
 
-## Technical Approach
+Two days cannot establish seasonal stability. The source gives elapsed time but no local clock, cardholder identity, review labels as they arrived, dispute delays or actual costs. The evaluation assumes immediate labels at each split. Features inherited from prior exploratory work on this public dataset also limit how independent the holdout can be. A stronger follow-up would use later weeks, realistic label delays and a rolling review queue. Treat the budget comparisons as exploratory until replicated.
 
-### Handling Class Imbalance (0.17% fraud)
-- **SMOTE** oversampling to synthesize minority class samples
-- **class_weight='balanced'** in Logistic Regression and Random Forest
-- **scale_pos_weight** in XGBoost for cost-sensitive learning
-- **Precision-Recall curves** used instead of accuracy for evaluation
-
-### Feature Engineering (14 new features)
-- **Time-based**: Hour of day, night flag, cyclical encoding (sin/cos)
-- **Amount-based**: Log-transform, amount bins, round amount flag, small amount flag
-- **Interaction features**: Key PCA component interactions (V14*V12, V14*V10, V17*V14)
-- **Scaling**: RobustScaler for outlier-resistant normalization
-
-### Model Interpretability
-- SHAP summary plots for global feature importance
-- SHAP beeswarm plots for feature impact direction
-- Built-in feature importance from tree-based models
-
-## Tech Stack
-
-- **Python 3.9+** -- pandas, NumPy, scikit-learn, XGBoost
-- **SQL** -- Data extraction, window functions, CTEs, aggregations
-- **SHAP** -- Model interpretability
-- **imbalanced-learn** -- SMOTE oversampling
-- **Matplotlib / Seaborn / Plotly** -- Visualizations
-- **pytest** -- Unit testing (28 tests)
-- **Git** -- Version control
-
-## Dataset
-
-The dataset contains credit card transactions made by European cardholders in September 2013. It contains 284,807 transactions over 48 hours, with 492 fraudulent cases (0.173%). Features V1-V28 are PCA-transformed for confidentiality. Original source: [ULB Machine Learning Group](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud).
-
-## License
-
-MIT License
+Code licence — MIT, as stated in the original repository. The source dataset has separate terms.

@@ -1,0 +1,6 @@
+* text=auto
+*.png binary
+*.csv text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.json text eol=lf
