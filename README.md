@@ -8,7 +8,11 @@ In the final 12 hours, the selected model flagged **97 of 115 frauds** in 462 re
 
 ![Review workload against labelled frauds found](reports/figures/review_capacity.png)
 
-**Explore the [interactive dashboard](reports/dashboard.html)** by downloading the HTML file and opening it in a browser. It works offline. Switch models and budgets, then try different review costs. [Model comparison](reports/model_comparison.csv) · [All metrics](reports/all_metrics.json) · [Technical walkthrough](WALKTHROUGH.md)
+**[Open the live fraud dashboard](https://my-portfolio-beryl-five-95.vercel.app/fraud-review.html)** &nbsp;|&nbsp; [Portfolio](https://my-portfolio-beryl-five-95.vercel.app/)
+
+Switch models and budgets, then try different review costs. For offline use, download [the standalone HTML file](reports/dashboard.html) and open it in a browser.
+
+[Model comparison](reports/model_comparison.csv) · [All metrics](reports/all_metrics.json) · [Technical walkthrough](WALKTHROUGH.md)
 
 ## The decision
 
